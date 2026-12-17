@@ -46,14 +46,28 @@ export function MusicPlayer({ music, theme }: MusicPlayerProps) {
         </div>
 
         {music.type === 'youtube' && youtubeId ? (
-          <div className="aspect-video w-full overflow-hidden rounded-2xl border border-cream-200 bg-ink-900 shadow-sm">
-            <iframe
-              src={`https://www.youtube.com/embed/${youtubeId}?rel=0`}
-              title={music.title || 'Canción de YouTube'}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              className="h-full w-full border-0"
-            />
+          <div className="space-y-2.5">
+            <div className="aspect-video w-full overflow-hidden rounded-2xl border border-cream-200 bg-ink-900 shadow-sm">
+              <iframe
+                src={`https://www.youtube-nocookie.com/embed/${youtubeId}?rel=0`}
+                title={music.title || 'Canción de YouTube'}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+                className="h-full w-full border-0"
+              />
+            </div>
+            <div className="flex justify-end">
+              <a
+                href={`https://www.youtube.com/watch?v=${youtubeId}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-1.5 text-xs font-medium hover:underline ${palette.accentText}`}
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                Abrir directamente en YouTube
+              </a>
+            </div>
           </div>
         ) : music.type === 'audio' ? (
           <div className="rounded-2xl bg-cream-50/90 border border-cream-200 p-3">

@@ -50,9 +50,12 @@ for each row
 execute function public.hash_letter_password();
 
 -- -----------------------------------------------------------------------------
--- 3. Row Level Security (RLS)
+-- 3. Row Level Security (RLS) & Table Privileges
 -- -----------------------------------------------------------------------------
 alter table public.letters enable row level security;
+
+grant usage on schema public to anon, authenticated;
+grant insert on table public.letters to anon, authenticated;
 
 -- Anyone can create a letter (no auth required for MVP)
 create policy "Allow public insert on letters"
