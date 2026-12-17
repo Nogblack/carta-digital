@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Heart, Loader2 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -20,6 +20,20 @@ export default function LetterPage() {
   const [isVerifying, setIsVerifying] = useState(false);
   const [passwordError, setPasswordError] = useState<string | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [isAudioPlaying, setIsAudioPlaying] = useState(false);
+  const bgAudioRef = useRef<HTMLAudioElement>(null);
+
+  const toggleBackgroundAudio = useCallback(() => {
+    const audio = bgAudioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      audio.play().catch(() => {
+        setIsAudioPlaying(false);
+      });
+    } else {
+      audio.pause();
+    }
+  }, []);
 
   const recipientName = letter?.recipient ?? meta?.recipient;
   useDocumentMeta(
@@ -198,40 +212,65 @@ export default function LetterPage() {
 
   if (!letter) return null;
 
+  const hasAudioFile = letter.content.music?.type === 'audio' && Boolean(letter.content.music.url);
+
   return (
-    <AnimatePresence mode="wait">
-      {stage === 'envelope' ? (
-        <motion.div
-          key="envelope"
-          exit={{ opacity: 0, scale: 0.98 }}
-          transition={{ duration: 0.35 }}
-        >
-          <Envelope
-            recipient={letter.recipient}
-            senderName={letter.content.senderName}
-            theme={letter.theme}
-            onOpened={() => {
-              window.scrollTo({ top: 0 });
-              setStage('opened');
-            }}
-          />
-        </motion.div>
-      ) : (
-        <motion.div
-          key="opened"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.45 }}
-        >
-          <LetterContentView
-            letter={letter}
-            onReplayEnvelope={() => {
-              window.scrollTo({ top: 0 });
-              setStage('envelope');
-            }}
-          />
-        </motion.div>
+    <>
+      {hasAudioFile && letter.content.music && (
+        <audio
+          ref={bgAudioRef}
+          src={letter.content.music.url}
+          loop
+          preload="auto"
+          onPlay={() => setIsAudioPlaying(true)}
+          onPause={() => setIsAudioPlaying(false)}
+          className="hidden"
+        />
       )}
-    </AnimatePresence>
+
+      <AnimatePresence mode="wait">
+        {stage === 'envelope' ? (
+          <motion.div
+            key="envelope"
+            exit={{ opacity: 0, scale: 0.98 }}
+            transition={{ duration: 0.35 }}
+          >
+            <Envelope
+              recipient={letter.recipient}
+              senderName={letter.content.senderName}
+              theme={letter.theme}
+              onStartOpen={() => {
+                if (hasAudioFile && bgAudioRef.current?.paused) {
+                  bgAudioRef.current.play().catch(() => {
+                    setIsAudioPlaying(false);
+                  });
+                }
+              }}
+              onOpened={() => {
+                window.scrollTo({ top: 0 });
+                setStage('opened');
+              }}
+            />
+          </motion.div>
+        ) : (
+          <motion.div
+            key="opened"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.45 }}
+          >
+            <LetterContentView
+              letter={letter}
+              isAudioPlaying={isAudioPlaying}
+              onToggleAudio={hasAudioFile ? toggleBackgroundAudio : undefined}
+              onReplayEnvelope={() => {
+                window.scrollTo({ top: 0 });
+                setStage('envelope');
+              }}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
 }

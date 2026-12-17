@@ -8,6 +8,7 @@ interface EnvelopeProps {
   recipient: string;
   senderName?: string;
   theme: LetterTheme;
+  onStartOpen?: () => void;
   onOpened: () => void;
 }
 
@@ -15,6 +16,7 @@ export function Envelope({
   recipient,
   senderName,
   theme,
+  onStartOpen,
   onOpened,
 }: EnvelopeProps) {
   const [isOpening, setIsOpening] = useState(false);
@@ -23,6 +25,7 @@ export function Envelope({
   const handleOpen = () => {
     if (isOpening) return;
     setIsOpening(true);
+    onStartOpen?.();
     window.setTimeout(() => {
       onOpened();
     }, 1250);

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, MailOpen } from 'lucide-react';
+import { Heart, MailOpen, Volume2, VolumeX } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { DatesSection } from '@/components/letter/DatesSection';
 import { DreamsSection } from '@/components/letter/DreamsSection';
@@ -13,6 +13,8 @@ import { LETTER_THEMES } from '@/utils/theme';
 
 interface LetterContentViewProps {
   letter: LetterRecord;
+  isAudioPlaying?: boolean;
+  onToggleAudio?: () => void;
   onReplayEnvelope: () => void;
 }
 
@@ -54,6 +56,8 @@ function RevealBlock({ children }: { children: ReactNode }) {
 
 export function LetterContentView({
   letter,
+  isAudioPlaying = false,
+  onToggleAudio,
   onReplayEnvelope,
 }: LetterContentViewProps) {
   const { recipient, content, theme } = letter;
@@ -173,9 +177,36 @@ export function LetterContentView({
           <RevealBlock>
             <OrnamentDivider theme={theme} withHeart />
             <div className="pt-8">
-              <MusicPlayer music={content.music} theme={theme} />
+              <MusicPlayer
+                music={content.music}
+                theme={theme}
+                isAudioPlaying={isAudioPlaying}
+                onToggleAudio={onToggleAudio}
+              />
             </div>
           </RevealBlock>
+        )}
+
+        {/* Floating Background Audio Toggle */}
+        {content.music?.type === 'audio' && onToggleAudio && (
+          <button
+            type="button"
+            onClick={onToggleAudio}
+            aria-label={isAudioPlaying ? 'Pausar música de fondo' : 'Reproducir música de fondo'}
+            className={`fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border px-3.5 py-2 text-xs font-medium shadow-paper backdrop-blur-md transition-all ${palette.outlineButtonBg}`}
+          >
+            {isAudioPlaying ? (
+              <>
+                <Volume2 className="h-3.5 w-3.5 animate-pulse" />
+                <span className="hidden sm:inline">Música</span>
+              </>
+            ) : (
+              <>
+                <VolumeX className="h-3.5 w-3.5" />
+                <span className="hidden sm:inline">En pausa</span>
+              </>
+            )}
+          </button>
         )}
 
         {/* Subtle Footer */}
