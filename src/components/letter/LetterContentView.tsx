@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
 import { Heart, MailOpen, Volume2, VolumeX } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { DatesSection } from '@/components/letter/DatesSection';
@@ -219,12 +218,6 @@ export function LetterContentView({
             <MailOpen className="h-3.5 w-3.5" />
             Volver a ver la animación del sobre
           </button>
-          <p className={`text-[11px] ${palette.mutedText}`}>
-            Hecho con{' '}
-            <Link to="/" className="underline hover:opacity-80">
-              Carta Digital
-            </Link>
-          </p>
         </footer>
       </div>
     </div>
