@@ -167,32 +167,33 @@ export function Envelope({
               </motion.div>
 
               {/* Detailed Wax Seal */}
-              <motion.div
-                initial={{ scale: 0.75, opacity: 0 }}
-                animate={
-                  isOpening
-                    ? { scale: [1, 1.12, 0.65], opacity: [1, 1, 0], y: -8 }
-                    : { scale: 1, opacity: 1, y: 0 }
-                }
-                transition={
-                  isOpening
-                    ? { duration: 0.32, ease: 'easeOut' }
-                    : { delay: 0.3, duration: 0.45, ease: [0.34, 1.4, 0.64, 1] }
-                }
-                className="absolute left-1/2 top-[53%] -translate-x-1/2 -translate-y-1/2 z-40 pointer-events-none"
-              >
-                <div
-                  className={`relative h-16 w-16 rounded-full flex items-center justify-center shadow-lg ring-4 transition-transform duration-300 group-hover:scale-105 ${palette.sealBg} ${palette.sealRing}`}
-                  style={{
-                    boxShadow:
-                      '0 8px 20px -4px rgba(78, 25, 41, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.25), inset 0 -3px 6px rgba(0, 0, 0, 0.2)',
-                  }}
+              <div className="absolute left-1/2 top-[54%] -translate-x-1/2 -translate-y-1/2 z-40 pointer-events-none">
+                <motion.div
+                  initial={{ scale: 0.75, opacity: 0 }}
+                  animate={
+                    isOpening
+                      ? { scale: [1, 1.12, 0.65], opacity: [1, 1, 0], y: -8 }
+                      : { scale: 1, opacity: 1, y: 0 }
+                  }
+                  transition={
+                    isOpening
+                      ? { duration: 0.32, ease: 'easeOut' }
+                      : { delay: 0.3, duration: 0.45, ease: [0.34, 1.4, 0.64, 1] }
+                  }
                 >
-                  {/* Inner embossed ring */}
-                  <div className="absolute inset-1.5 rounded-full border border-white/25 pointer-events-none" />
-                  <Heart className="h-5 w-5 fill-current drop-shadow-sm" />
-                </div>
-              </motion.div>
+                  <div
+                    className={`relative h-16 w-16 rounded-full flex items-center justify-center shadow-lg ring-4 transition-transform duration-300 group-hover:scale-105 ${palette.sealBg} ${palette.sealRing}`}
+                    style={{
+                      boxShadow:
+                        '0 8px 20px -4px rgba(78, 25, 41, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.25), inset 0 -3px 6px rgba(0, 0, 0, 0.2)',
+                    }}
+                  >
+                    {/* Inner embossed ring */}
+                    <div className="absolute inset-1.5 rounded-full border border-white/25 pointer-events-none" />
+                    <Heart className="h-5 w-5 fill-current drop-shadow-sm" />
+                  </div>
+                </motion.div>
+              </div>
             </div>
           </motion.button>
 
